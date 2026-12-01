@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d0d">
+
+<title>À mon roi — Kaella ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #100d0d;
+  --panel: #1b1515;
+  --gold: #d6b477;
+  --gold-light: #f0d9a7;
+  --white: #f8f0e7;
+  --muted: #aa9b91;
+  --wine: #651e2b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, #32191e 0%, transparent 55%),
+    var(--bg);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button, textarea {
+  font-family: inherit;
+}
+
+.background-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: #792d3b;
+  filter: blur(130px);
+  opacity: .16;
+  top: 20%;
+  left: -150px;
+  pointer-events: none;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  color: var(--gold);
+  opacity: .4;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .1; transform: scale(.8); }
+  to { opacity: .7; transform: scale(1.3); }
+}
+
+.music-control {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(214,180,119,.4);
+  color: var(--gold-light);
+  border-radius: 30px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 90px 23px 50px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  animation: appear .7s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(40px, 9vw, 65px);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(29px, 7vw, 39px);
+  margin-bottom: 22px;
+}
+
+.gold {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.description {
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 13px;
+  margin: 25px auto;
+  max-width: 440px;
+}
+
+.heart {
+  color: #b96b70;
+  font-size: 37px;
+  text-align: center;
+  margin: 25px 0;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.15); }
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  max-width: 310px;
+  margin: 30px auto 0;
+  border: 1px solid var(--gold);
+  background: linear-gradient(120deg, #a77b40, #e2c58d);
+  color: #211611;
+  padding: 16px 20px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px #c49c5740;
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--gold-light);
+  border-color: #745b3a;
+}
+
+.letter {
+  background: linear-gradient(145deg, #211819, #181313);
+  border: 1px solid rgba(214,180,119,.28);
+  border-radius: 9px;
+  padding: 30px 25px;
+  box-shadow: 0 20px 60px #0006;
+}
+
+.letter p {
+  font-size: 13px;
+  color: #d4c5bb;
+  line-height: 2;
+  margin-bottom: 16px;
+}
+
+.signature {
+  text-align: right;
+  color: var(--gold-light);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 19px;
+  margin-top: 25px;
+}
+
+.progress {
+  width: 100%;
+  height: 3px;
+  background: #332728;
+  margin: 0 auto 30px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--gold);
+  width: 20%;
+  transition: width .4s;
+}
+
+.counter {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 25px;
+}
+
+.question-card {
+  background: linear-gradient(145deg, #241a1a, #171212);
+  border: 1px solid rgba(214,180,119,.22);
+  border-radius: 10px;
+  padding: 27px 21px;
+  box-shadow: 0 15px 45px #0005;
+}
+
+.question {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  line-height: 1.5;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 15px;
+  margin: 11px 0;
+  border: 1px solid #4c3b37;
+  background: #ffffff06;
+  color: #e7dcd3;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.option:hover {
+  border-color: var(--gold);
+  background: #d6b47712;
+}
+
+.option.selected {
+  border-color: var(--gold);
+  background: #d6b47720;
+  color: var(--gold-light);
+}
+
+textarea {
+  width: 100%;
+  min-height: 170px;
+  resize: vertical;
+  background: #211919;
+  border: 1px solid #69513c;
+  border-radius: 7px;
+  padding: 17px;
+  color: white;
+  font-size: 13px;
+  line-height: 1.8;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--gold);
+}
+
+textarea::placeholder {
+  color: #887b73;
+}
+
+.footer {
+  text-align: center;
+  color: #796c66;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 40px;
+}
+
+.success {
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 55px;
+  margin: 20px;
+}
+
+.error {
+  color: #e99a9a;
+  text-align: center;
+  font-size: 12px;
+  margin-top: 15px;
+  line-height: 1.7;
+}
+
+@media(max-width: 400px) {
+  .container { padding-left: 17px; padding-right: 17px; }
+  .letter { padding: 24px 19px; }
+  .question { font-size: 21px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div class="stars" id="stars"></div>
+
+<audio id="music" loop preload="auto">
+  <source src="musique.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" id="musicButton" onclick="toggleMusic()">
+  ♫ Musique OFF
+</button>
+
+<main class="container">
+
+<!-- PAGE 1 : ACCUEIL -->
+
+<section class="screen active" id="screen0">
+
+  <div class="eyebrow">Une petite surprise de Kaella</div>
+
+  <h1>
+    À toi,<br>
+    <span class="gold">mon roi.</span>
+  </h1>
+
+  <div class="heart">♥</div>
+
+  <p class="description">
+    J'ai quelque chose à te partager.
+    Un petit univers que j'ai préparé spécialement pour toi,
+    avec beaucoup d'amour.
+  </p>
+
+  <button class="btn" onclick="startExperience()">
+    Ouvrir ma surprise →
+  </button>
+
+  <div class="footer">FAIT AVEC AMOUR · KAELLA</div>
+
+</section>
+
+
+<!-- PAGE 2 : DECLARATION -->
+
+<section class="screen" id="screen1">
+
+  <div class="eyebrow">Quelques mots pour toi</div>
+
+  <h2>Mon <span class="gold">amour</span></h2>
+
+  <div class="letter">
+
+    <p>Mon roi,</p>
+
+    <p>
+      Je veux simplement que tu saches à quel point tu comptes
+      pour moi. Je t'aime et je suis heureuse de t'avoir dans ma vie.
+    </p>
+
+    <p>
+      Je sais que tout ne sera pas toujours parfait, mais je souhaite
+      qu'on avance ensemble, qu'on se comprenne et qu'on se soutienne.
+    </p>
+
+    <p>
+      Je veux continuer cette histoire avec toi, créer de beaux
+      souvenirs et partager encore beaucoup de moments à tes côtés.
+    </p>
+
+    <p>
+      J'espère que tu voudras rester avec moi aussi longtemps que possible.
+    </p>
+
+    <div class="signature">Ta Kaella. ♥</div>
+
+  </div>
+
+  <button class="btn" onclick="showScreen(2)">
+    Continuer, mon roi →
+  </button>
+
+</section>
+
+
+<!-- PAGE 3 : QUESTION 1 -->
+
+<section class="screen" id="screen2">
+
+  <div class="eyebrow">Un petit moment entre nous</div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="counter" id="counter">QUESTION 01 / 05</div>
+
+  <div class="question-card">
+
+    <div class="question">
+      Quelle est la chose que tu préfères le plus dans notre relation ?
+    </div>
+
+    <div class="options" data-question="q1">
+      <button class="option" onclick="selectOption(this, 'q1', 'Notre complicité')">
+        Notre complicité.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q1', 'La tendresse et l affection')">
+        La tendresse et l'affection qu'on partage.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q1', 'Le soutien et la confiance')">
+        Le soutien et la confiance.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q1', 'Tout ce qui nous unit')">
+        Tout ce qui nous unit.
+      </button>
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="nextQuestion(1)">
+    Question suivante →
+  </button>
+
+</section>
+
+
+<!-- PAGE 4 : QUESTION 2 -->
+
+<section class="screen" id="screen3">
+
+  <div class="eyebrow">Nos beaux souvenirs</div>
+
+  <div class="progress">
+    <div class="progress-bar" style="width:40%"></div>
+  </div>
+
+  <div class="counter">QUESTION 02 / 05</div>
+
+  <div class="question-card">
+
+    <div class="question">
+      Quel est ton plus beau souvenir de nous deux jusqu'à présent ?
+    </div>
+
+    <div class="options" data-question="q2">
+
+      <button class="option" onclick="selectOption(this, 'q2', 'Notre première rencontre')">
+        Notre première rencontre.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q2', 'Notre premier moment romantique')">
+        Notre premier moment romantique.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q2', 'Nos sorties et nos fous rires')">
+        Nos sorties et nos fous rires.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q2', 'Chaque instant passé ensemble')">
+        Chaque instant passé ensemble.
+      </button>
+
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="nextQuestion(2)">
+    Question suivante →
+  </button>
+
+  <button class="btn secondary" onclick="showScreen(2)">
+    ← Retour
+  </button>
+
+</section>
+
+
+<!-- PAGE 5 : QUESTION 3 -->
+
+<section class="screen" id="screen4">
+
+  <div class="eyebrow">Les petites attentions</div>
+
+  <div class="progress">
+    <div class="progress-bar" style="width:60%"></div>
+  </div>
+
+  <div class="counter">QUESTION 03 / 05</div>
+
+  <div class="question-card">
+
+    <div class="question">
+      Qu'est-ce que je fais qui te donne le plus le sourire ?
+    </div>
+
+    <div class="options" data-question="q3">
+
+      <button class="option" onclick="selectOption(this, 'q3', 'Mes messages et mes appels')">
+        Tes messages et mes appels.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q3', 'Ma façon de prendre soin de toi')">
+        Ma façon de prendre soin de toi.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q3', 'Mes petites attentions')">
+        Mes petites attentions.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q3', 'Ma présence à tes côtés')">
+        Ma présence à tes côtés.
+      </button>
+
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="nextQuestion(3)">
+    Question suivante →
+  </button>
+
+  <button class="btn secondary" onclick="showScreen(3)">
+    ← Retour
+  </button>
+
+</section>
+
+
+<!-- PAGE 6 : QUESTION 4 -->
+
+<section class="screen" id="screen5">
+
+  <div class="eyebrow">Nos envies</div>
+
+  <div class="progress">
+    <div class="progress-bar" style="width:80%"></div>
+  </div>
+
+  <div class="counter">QUESTION 04 / 05</div>
+
+  <div class="question-card">
+
+    <div class="question">
+      Y a-t-il quelque chose que tu aimerais qu'on découvre ou qu'on fasse ensemble ?
+    </div>
+
+    <div class="options" data-question="q4">
+
+      <button class="option" onclick="selectOption(this, 'q4', 'Voyager ensemble')">
+        Voyager et découvrir de nouveaux endroits.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q4', 'Créer de nouveaux souvenirs')">
+        Créer encore plus de souvenirs.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q4', 'Partager de nouveaux projets')">
+        Partager de nouveaux projets.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q4', 'Tout découvrir ensemble')">
+        Tout découvrir ensemble.
+      </button>
+
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="nextQuestion(4)">
+    Question suivante →
+  </button>
+
+  <button class="btn secondary" onclick="showScreen(4)">
+    ← Retour
+  </button>
+
+</section>
+
+
+<!-- PAGE 7 : QUESTION 5 -->
+
+<section class="screen" id="screen6">
+
+  <div class="eyebrow">Notre avenir</div>
+
+  <div class="progress">
+    <div class="progress-bar" style="width:100%"></div>
+  </div>
+
+  <div class="counter">QUESTION 05 / 05</div>
+
+  <div class="question-card">
+
+    <div class="question">
+      Comment imagines-tu notre histoire dans les prochaines années ?
+    </div>
+
+    <div class="options" data-question="q5">
+
+      <button class="option" onclick="selectOption(this, 'q5', 'Toujours ensemble et heureux')">
+        Toujours ensemble et heureux.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q5', 'Construire des projets ensemble')">
+        Construire de beaux projets ensemble.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q5', 'Grandir et évoluer ensemble')">
+        Grandir et évoluer ensemble.
+      </button>
+
+      <button class="option" onclick="selectOption(this, 'q5', 'Écrire notre histoire à notre rythme')">
+        Écrire notre histoire à notre rythme.
+      </button>
+
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="nextQuestion(5)">
+    Dernière étape →
+  </button>
+
+  <button class="btn secondary" onclick="showScreen(5)">
+    ← Retour
+  </button>
+
+</section>
+
+
+<!-- PAGE 8 : MESSAGE LIBRE -->
+
+<section class="screen" id="screen7">
+
+  <div class="eyebrow">Ton petit espace personnel</div>
+
+  <h2>À toi de <span class="gold">parler...</span></h2>
+
+  <p class="description">
+    Mon roi, j'aimerais maintenant connaître tes pensées.
+    Tu peux me dire ce que tu ressens, ce que tu souhaites,
+    ou simplement m'écrire quelques mots.
+  </p>
+
+  <div class="question-card">
+
+    <textarea
+      id="personalMessage"
+      placeholder="Mon amour, j'aimerais te dire que..."
+    ></textarea>
+
+  </div>
+
+  <p class="description">
+    Prends ton temps. Chaque mot compte pour moi. ❤️
+  </p>
+
+  <button class="btn" id="sendButton" onclick="sendAnswers()">
+    Envoyer mes réponses ❤️
+  </button>
+
+  <button class="btn secondary" onclick="showScreen(6)">
+    ← Retour
+  </button>
+
+  <div class="error" id="errorMessage"></div>
+
+</section>
+
+
+<!-- PAGE 9 : FIN -->
+
+<section class="screen" id="screen8">
+
+  <div class="success">
+
+    <div class="eyebrow">Un dernier petit mot</div>
+
+    <div class="success-icon">❤️</div>
+
+    <h2>Merci, <span class="gold">mon roi.</span></h2>
+
+    <p class="description">
+      Merci d'avoir pris le temps de partager tes pensées avec moi.
+
+      Je veux continuer à apprendre à te connaître, à grandir avec toi
+      et à construire de beaux souvenirs à tes côtés.
+    </p>
+
+    <h2 class="gold" style="font-size:29px;">
+      Je t'aime.
+    </h2>
+
+    <div class="signature" style="text-align:center;">
+      Ta Kaella ♥
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<script>
+
+const answers = {
+  q1: "",
+  q2: "",
+  q3: "",
+  q4: "",
+  q5: ""
+};
+
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+
+function toggleMusic() {
+
+  if (music.paused) {
+    music.play().then(() => {
+      musicButton.textContent = "♫ Musique ON";
+    }).catch(() => {
+      musicButton.textContent = "♫ Réessayer";
+    });
+  } else {
+    music.pause();
+    musicButton.textContent = "♫ Musique OFF";
+  }
+
+}
+
+function startExperience() {
+
+  music.play().then(() => {
+    musicButton.textContent = "♫ Musique ON";
+  }).catch(() => {
+    musicButton.textContent = "♫ Musique OFF";
+  });
+
+  showScreen(1);
+
+}
+
+function showScreen(number) {
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById("screen" + number).classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+function selectOption(button, question, value) {
+
+  const parent = button.parentElement;
+
+  parent.querySelectorAll(".option").forEach(option => {
+    option.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+  answers[question] = value;
+
+}
+
+function nextQuestion(number) {
+
+  if (!answers["q" + number]) {
+    alert("Choisis une réponse avant de continuer, mon roi ❤️");
+    return;
+  }
+
+  showScreen(number + 2);
+
+}
+
+function createStars() {
+
+  const container = document.getElementById("stars");
+
+  for (let i = 0; i < 35; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+    star.textContent = "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (5 + Math.random() * 9) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    container.appendChild(star);
+
+  }
+
+}
+
+createStars();
+
+
+async function sendAnswers() {
+
+  const button = document.getElementById("sendButton");
+  const error = document.getElementById("errorMessage");
+
+  const message = document.getElementById("personalMessage").value.trim();
+
+  if (Object.values(answers).some(value => !value)) {
+    error.textContent = "Il manque une réponse. Vérifie les cinq questions ❤️";
+    return;
+  }
+
+  if (!message) {
+    error.textContent = "Ajoute quelques mots dans ton espace personnel ❤️";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Envoi en cours...";
+  error.textContent = "";
+
+  const data = new FormData();
+
+  data.append("_subject", "Réponses de mon roi ❤️ — Kaella");
+
+  data.append("Question 1 - Ce que je préfère dans notre relation", answers.q1);
+  data.append("Question 2 - Mon plus beau souvenir", answers.q2);
+  data.append("Question 3 - Ce qui me donne le sourire", answers.q3);
+  data.append("Question 4 - Ce que j'aimerais découvrir ensemble", answers.q4);
+  data.append("Question 5 - Notre avenir", answers.q5);
+
+  data.append("Message personnel de mon roi", message);
+
+  try {
+
+    const response = await fetch("https://formspree.io/f/xpqvkbyb", {
+      method: "POST",
+      body: data,
+      headers: {
+        "Accept": "application/json"
+      }
+    });
+
+    if (response.ok) {
+
+      showScreen(8);
+
+    } else {
+
+      const result = await response.json();
+
+      error.textContent = result.errors
+        ? result.errors.map(e => e.message).join(", ")
+        : "Une erreur est survenue. Réessaie.";
+
+      button.disabled = false;
+      button.textContent = "Réessayer ❤️";
+
+    }
+
+  } catch (e) {
+
+    error.textContent = "Impossible d'envoyer les réponses. Vérifie ta connexion Internet.";
+    button.disabled = false;
+    button.textContent = "Réessayer ❤️";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
